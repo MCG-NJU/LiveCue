@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="static/images/livecue_mark.svg?v=20261130">
+<title>LiveCue: Your VLM Is Secretly a Proactive Streaming Assistant</title>
+<meta name="description" content="LiveCue is a training-free harness that turns frozen vision-language models into proactive streaming video assistants. It leads streaming-trained models and agent frameworks on six proactive interaction benchmarks.">
+<meta property="og:title" content="LiveCue: Your VLM Is Secretly a Proactive Streaming Assistant">
+<meta property="og:description" content="Frozen VLMs already understand the stream. LiveCue teaches them when to speak — without any training.">
+<meta property="og:image" content="static/images/Teaser_LiveCue.png">
+<link rel="stylesheet" href="static/css/style.css?v=20261130">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="#top"><img class="mark" src="static/images/livecue_mark.svg?v=20261130" alt="" aria-hidden="true">LiveCue</a>
+    <ul>
+      <li><a href="#gap">Why no training</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#analysis">Analysis</a></li>
+    </ul>
+    <a class="read" href="#" title="arXiv link coming soon">Read the paper ↗</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Training-free · Frozen VLMs · Proactive streaming video</div>
+    <h1><img class="hero-mark" src="static/images/livecue_mark.svg?v=20261130" alt="" aria-hidden="true"><span class="on">Live</span><span class="cueword">Cue</span></h1>
+    <p class="sub">Your VLM Is Secretly a Proactive Streaming Assistant</p>
+    <div class="authors">
+      <div class="names">
+        <span>Yuandong Yang<sup>1*</sup></span><span>Xiangyu Zeng<sup>1*</sup></span><span>Yuhan Zhu<sup>1</sup></span><span>Zhiqiu Zhang<sup>2,4</sup></span><span>Guowei Tang<sup>1</sup></span><span>Haoran Chen<sup>1,2</sup></span><span>Qingyi Si<sup>3</sup></span><span>Jiaqi Wang<sup>3</sup></span><span>Limin Wang<sup>1&dagger;</sup></span>
+      </div>
+      <div class="affils"><span><sup>1</sup>Nanjing University</span><span><sup>2</sup>Shanghai AI Laboratory</span><span><sup>3</sup>JD.com</span><span><sup>4</sup>Shanghai Jiao Tong University</span></div>
+      <div class="marks"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>&dagger;</sup>Corresponding author</div>
+    </div>
+    <div class="buttons">
+      <a class="btn soon" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>
+        Paper <small>(arXiv soon)</small></a>
+      <a class="btn soon" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+        Code <small>(coming soon)</small></a>
+    </div>
+
+    <div class="hero-demo">
+    <div class="tabs" data-tabs="demo" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-key="steps">Procedural steps</button>
+        <button class="tab" role="tab" aria-selected="false" data-key="count">Running count</button>
+        <button class="tab" role="tab" aria-selected="false" data-key="alert">One-time alert</button>
+      </div>
+
+      <div class="demo demo-panel" data-key="steps">
+        <video src="static/videos/egg_demo.mp4?v=20261130" poster="static/videos/egg_poster.jpg?v=20261130" playsinline controls preload="metadata"></video>
+        <p class="demo-note">Report each step once, as it is completed: LiveCue gives four reports, one inside each ground-truth step.</p>
+      </div>
+
+      <div class="demo demo-panel" data-key="count" hidden>
+        <video src="static/videos/count_demo.mp4?v=20261130" poster="static/videos/count_poster.jpg?v=20261130" playsinline controls preload="none"></video>
+        <p class="demo-note">Keep the total, not just the latest event: LiveCue reports 1, 2, 3, 4, each within a second of a cube being set down.</p>
+      </div>
+
+      <div class="demo demo-panel" data-key="alert" hidden>
+        <video src="static/videos/alert_demo.mp4?v=20261130" poster="static/videos/alert_poster.jpg?v=20261130" playsinline controls preload="none"></video>
+        <p class="demo-note">Say it once, when it happens: LiveCue stays silent until the grooming begins, alerts once at 2:16, and does not repeat it.</p>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div class="fig hero-radar" tabindex="0"><span class="zoom">⤢ enlarge</span>
+        <img src="static/images/Radar_Results.png?v=20261130" alt="Radar chart: LiveCue on Qwen3.8-27B against streaming-trained models on six proactive benchmarks.">
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">0</div><div class="l">training steps — VLM weights stay frozen</div></div>
+        <div class="stat"><div class="n">6<small>/6</small></div><div class="l">proactive benchmarks led, against streaming-trained models and agent frameworks</div></div>
+        <div class="stat"><div class="n">+15.4</div><div class="l">Overall over the same 27B VLM used directly (38.8 → 54.2)</div></div>
+        <div class="stat"><div class="n">3</div><div class="l">backbones, one harness — gains grow as the VLM improves</div></div>
+      </div>
+    </div>
+    <p class="caption">LiveCue on a frozen Qwen3.8-27B against streaming-trained models and agent frameworks built on the same VLM, on six proactive interaction benchmarks.</p>
+
+  </div>
+</header>
+
+<section id="overview">
+  <div class="wrap">
+    <div class="kicker">Overview</div>
+    <h2>Knowing what happened is not knowing when to say it.</h2>
+    <p class="lead">A streaming assistant is asked once, then has to follow the video on its own: wait while evidence is missing, speak when the task calls for it, and update only when something new happens. Most recent work teaches this with specialized streaming training. We ask how far a <em>frozen</em>, general-purpose VLM can go if its existing abilities are simply organized — and find that it can lead every benchmark we evaluate.</p>
+    <div class="fig" tabindex="0"><span class="zoom">⤢ enlarge</span>
+      <img src="static/images/Teaser_LiveCue.png?v=20261130" alt="One request, three systems on an egocentric cooking video: Direct stays silent, a streaming-trained model reports 36 times, LiveCue reports the four steps.">
+    </div>
+    <p class="figcap"><b>One request, one 207-second stream.</b> Asked once for the steps of preparing an egg mixture, the directly prompted VLM stays silent on all 207 calls, a streaming-trained model reports 36 times, and LiveCue — the same frozen VLM — reports exactly the four steps as they happen.</p>
+    <details>
+      <summary>Read the full abstract</summary>
+      <div class="inner abstract">
+        Streaming video assistants must follow ongoing user tasks and decide whether, when, and what to report as events unfold. These requirements differ from the query-driven generation paradigm of conventional vision-language models (VLMs), and recent approaches increasingly develop this capability through specialized streaming training. We revisit this trend and ask how far general-purpose VLMs can go without any additional training. We first provide a comprehensive analysis of the paradigm difference and of how these models behave when moving from query-driven responses to continuous proactive interaction. Our analysis shows that existing VLMs can already produce strong task-relevant answers, while struggling to translate this ability into reliable continuous interaction: their reports are not consistently shaped by user intent, task progress, and prior deliveries. Guided by this analysis, we introduce LiveCue, a training-free harness built from a few simple designs that organize the existing capabilities of frozen VLMs. LiveCue selects reusable interaction specifications according to user intent and commits each delivered response to task-appropriate state while pacing subsequent inference, guiding when to wait, respond, or provide an update. Without any training, LiveCue leads all compared streaming-trained models and agent frameworks on six proactive interaction benchmarks, and it improves consistently across three VLMs as the backbone becomes more capable. These findings show that appropriately organized general-purpose VLMs are a strong and often overlooked basis for proactive interaction, against which the gains of specialized streaming training can be measured.
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="gap">
+  <div class="wrap">
+    <div class="kicker">Why no training</div>
+    <h2>The VLM already knows. It just doesn't know when to speak.</h2>
+    <p class="lead">Two observations drive LiveCue: frozen VLMs already write better answers than models trained for streaming, and they already recognize the events they fail to report.</p>
+
+    <h3 class="sub-h">Better answers than models trained for streaming.</h3>
+    <p>On the same ground-truth windows that both systems answer, LiveCue's responses score higher than <b>every</b> streaming-trained model on <b>every</b> benchmark with a content judge.</p>
+    <div class="grid2 gap-grid">
+      <div class="chartcard">
+        <div class="legend"><span><i class="dot oc"></i>LiveCue (frozen Qwen3.8-27B)</span><span><i class="dot tr"></i>Streaming-trained model</span></div>
+        <div id="content-chart" role="img" aria-label="Answer content of LiveCue versus each streaming-trained model on jointly answered windows"></div>
+        <p class="tnote">Dots placed on each benchmark's full score range; labels give LiveCue's score. Native content judge of each benchmark (PVQA 0–2, ViSpeak 0–5, InteractionBench 0–1, OmniStar-RNG SemCor 0–10). AURA is silent on OmniStar-RNG.</p>
+      </div>
+      <div>
+        <div class="fig" tabindex="0"><span class="zoom">⤢ enlarge</span><img src="static/images/Content_Case.png?v=20261130" alt="Asked what a presenter is wearing, the frozen VLM and LiveCue name the purple polo, gray pants and belt; streaming-trained models give partial or wrong answers."></div>
+        <p class="figcap"><b>“What is the man wearing?”</b> The frozen VLM, used directly or within LiveCue, names the purple polo, the gray pants and the belt, and earns full marks. Streaming-trained models describe a suit and tie, mention only the shirt, or prefix an option letter.</p>
+      </div>
+    </div>
+
+    <h3 class="sub-h">It saw the event. It just didn't say it.</h3>
+    <p>We cut each OmniMMI-PA video inside the target window and simply asked the same frozen VLM whether the requested event had happened.</p>
+    <div class="probe">
+      <div class="pstat"><div class="n">141<small>/143</small></div><div class="l">target events confirmed when asked directly</div></div>
+      <div class="pstat"><div class="n">54<small>/55</small></div><div class="l">confirmed among the events it never reported while streaming</div></div>
+      <div class="pstat"><div class="n">87.9<small>%</small></div><div class="l">of paired before/after prefixes judged correctly</div></div>
+    </div>
+    <div class="fig" tabindex="0"><span class="zoom">⤢ enlarge</span><img src="static/images/PA_Probe_Case.png?v=20261130" alt="Direct stays silent through the target window; LiveCue reports once at 136 s; the prefix query confirms the event."></div>
+    <p class="figcap"><b>Silent on all 150 steps — yet it knew.</b> Used directly, the VLM never signals the horse grooming; asked about the prefix, it answers correctly. LiveCue turns the same recognition into one timely report, then stays quiet.</p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="kicker">Method</div>
+    <h2>Three simple designs around one frozen VLM.</h2>
+    <p class="lead">LiveCue adds no trainable parameters and no second model. The same VLM routes the request, decides at every tick, and writes every response.</p>
+    <div class="fig" tabindex="0"><span class="zoom">⤢ enlarge</span>
+      <img src="static/images/Framework_LiveCue.png?v=20261130" alt="LiveCue framework: protocol routing, execution with task state, commitment and pacing.">
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <h3><span class="step-n">1</span>Intent-aligned protocols</h3>
+        <p>When a task starts, one text-only call picks a reusable interaction protocol that fixes what to watch, what counts as one report, and when to wait or update. Every tick ends in an explicit <span class="chip grey">Silence</span> or <span class="chip grey">Response</span>.</p>
+      </div>
+      <div class="card">
+        <h3><span class="step-n">2</span>Task state</h3>
+        <p>Procedures and counts outlive the frame window. Two compact tools keep the <span class="chip">last step</span> and the <span class="chip">running count</span> that the model itself delivered, and hand them back before the next decision. The tools store; the model still judges.</p>
+      </div>
+      <div class="card">
+        <h3><span class="step-n">3</span>Commitment &amp; pacing</h3>
+        <p>Only delivered responses enter history and state, so later decisions build on what the user has actually heard. After each response LiveCue <span class="chip">skips the next tick</span> while frames keep arriving, which stops the same observation from being reported twice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="results">
+  <div class="wrap">
+    <div class="kicker">Results</div>
+    <h2>Six benchmarks. Three backbones. No training.</h2>
+    <p class="lead">All systems run in each benchmark's native streaming setting. For every frozen VLM, LiveCue is compared with the same VLM used directly and with two agent frameworks built on it.</p>
+    <div class="tabs" data-tabs="backbone" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-key="27b">Qwen3.8-27B</button>
+      <button class="tab" role="tab" aria-selected="false" data-key="35b">Qwen3.6-35B-A3B</button>
+      <button class="tab" role="tab" aria-selected="false" data-key="4b">Qwen3.5-4B</button>
+    </div>
+    <div class="tablewrap"><table class="res" id="res-table"></table></div>
+    <p class="tnote">Underlined: best among the trained models and the selected backbone. Small numbers: change from the same VLM used directly. Overall averages the six benchmarks; the OmniStar-RNG score is a balanced combination of its five native metrics.</p>
+
+    <div class="evolve">
+      <div class="fig" tabindex="0"><span class="zoom">⤢ enlarge</span><img src="static/images/Evolve_Backbones.png?v=20261130" alt="LiveCue improves as the backbone becomes more capable."></div>
+      <p class="figcap"><b>It grows with the backbone.</b> Without retraining anything, LiveCue rises from 43.1 to 46.1 to 54.2 as the VLM gets stronger; the 4B version already exceeds the average score of the 11B MOSS-VL-Realtime.</p>
+    </div>
+  </div>
+</section>
+
+<section id="analysis">
+  <div class="wrap">
+    <div class="kicker">Analysis</div>
+    <h2>Where the gains come from.</h2>
+    <p class="lead">Built step by step from the same frozen Qwen3.8-27B, the largest jump comes from the simplest change: stating the interaction as a protocol and deciding against it at every tick.</p>
+    <div class="ladder" role="img" aria-label="Overall score as components are added: 27.1, 38.8, 50.5, 51.2, 54.2">
+      <div class="lrow"><div class="lab">Direct, free-form output</div><div class="bar"><i style="width:45.2%"></i></div><div class="val">27.1</div></div>
+      <div class="lrow"><div class="lab">Direct, <span class="chip grey">Silence</span>/<span class="chip grey">Response</span></div><div class="bar"><i style="width:64.7%"></i></div><div class="val">38.8</div></div>
+      <div class="lrow mid"><div class="lab"><b>+ Protocol &amp; explicit decision</b></div><div class="bar"><i style="width:84.2%"></i><span class="gain" style="left:85.5%">+11.7</span></div><div class="val">50.5</div></div>
+      <div class="lrow mid"><div class="lab">+ Commitment &amp; pacing</div><div class="bar"><i style="width:85.3%"></i><span class="gain" style="left:86.6%">+0.8</span></div><div class="val">51.2</div></div>
+      <div class="lrow oc"><div class="lab"><b>+ Routing &amp; task state = LiveCue</b></div><div class="bar"><i style="width:90.3%"></i><span class="gain" style="left:91.6%">+3.0</span></div><div class="val">54.2</div></div>
+      <p class="lnote">Overall over six benchmarks. Bars start at zero.</p>
+    </div>
+
+    <div class="grid2" style="margin-top:22px">
+      <div class="card">
+        <div class="tag">Not a parsing trick</div>
+        <div class="big">40.6 <span class="mute" style="font-size:22px;font-weight:400">vs 50.5</span></div>
+        <p>Re-parsing Direct's outputs with every recovery rule removes all format errors, yet lifts it only from 38.8 to 40.6 — the recovered answers are as mistimed as the rest.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Routing beats any fixed protocol</div>
+        <div class="big">52.4 <span class="mute" style="font-size:22px;font-weight:400">vs 50.9</span></div>
+        <p>Each protocol, even with its own state tool, wins only where its report unit fits. A count protocol forced onto every task leaves narration almost silent; routing ranks first on average.</p>
+      </div>
+      <div class="card">
+        <div class="tag">State where it belongs</div>
+        <div class="big">34 <span class="mute" style="font-size:22px;font-weight:400">vs 25 of 82</span></div>
+        <p>Exact final counts on OVO-Timing with and without the count tool. Giving state to every task instead hurts independent reports: CRR falls from 37.9 to 29.2.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Robust to wording</div>
+        <div class="big">53.7–54.4</div>
+        <p>Overall when every request is rewritten — polite, casual, with an unrelated opening, or paraphrased — against 54.2 with the original wording.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="takeaway" class="closing">
+  <div class="wrap">
+    <p class="quote">It already knew.<br><span>It just needed a cue.</span></p>
+    <p class="closing-text">A frozen, general-purpose VLM, organized well, leads models trained specifically for streaming — and keeps improving as the VLM does. Before training a model to know when to speak, check whether it already does.</p>
+  </div>
+</section>
+
+<section id="citation">
+  <div class="wrap">
+    <div class="kicker">Citation</div>
+    <h2>BibTeX</h2>
+    <button class="copy" id="copy-bib" type="button">Copy BibTeX</button>
+<pre class="bib" id="bibtex">@article{livecue2026,
+  title   = {LiveCue: Your VLM Is Secretly a Proactive Streaming Assistant},
+  author  = {Authors to be announced},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img class="mark" src="static/images/livecue_mark.svg?v=20261130" alt="" aria-hidden="true">&nbsp; <b style="color:var(--ink)">LiveCue</b> — frozen VLMs, organized for proactive interaction.</div>
+    <div><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lightbox" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
+<script src="static/js/main.js?v=20261130"></script>
+</body>
+</html>
