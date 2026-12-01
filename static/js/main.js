@@ -99,6 +99,15 @@
     document.querySelectorAll(".demo-panel").forEach(p => { p.hidden = p.dataset.key !== key; if (p.hidden) p.querySelectorAll("video").forEach(v => v.pause()); });
   });
 
+  // Demo videos: show the cover without browser controls; the first click starts playback and reveals them.
+  document.querySelectorAll(".demo video").forEach(v => {
+    v.tabIndex = 0;
+    v.setAttribute("aria-label", "Play demo video");
+    const start = () => { if (!v.controls) { v.controls = true; v.play(); } };
+    v.addEventListener("click", start);
+    v.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); start(); } });
+  });
+
   // Lightbox for figures.
   const lb = document.getElementById("lightbox");
   const lbImg = lb.querySelector("img");
